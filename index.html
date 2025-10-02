@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف المريض الطبي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 15px;
+            margin: 0;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .medical-card {
+            max-width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            position: relative;
+        }
+
+        .medical-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to bottom, #4b6cb7, #182848);
+        }
+
+        .card-header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* تصميم الجدول للشاشات الكبيرة */
+        .desktop-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            display: table;
+        }
+
+        .desktop-table th {
+            background-color: #4b6cb7;
+            color: white;
+            padding: 12px 8px;
+            text-align: right;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-size: 13px;
+        }
+
+        .desktop-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .desktop-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .desktop-table tr:hover {
+            background-color: #e9f0ff;
+            transform: scale(1.005);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        /* تصميم البطاقة للشاشات الصغيرة */
+        .mobile-card {
+            display: none;
+            padding: 15px;
+        }
+
+        .patient-info {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: #4b6cb7;
+            flex: 1;
+        }
+
+        .info-value {
+            flex: 2;
+            text-align: right;
+        }
+
+        .emergency {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .blood-type {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 35px;
+            font-size: 12px;
+        }
+
+        .no-issue {
+            color: #27ae60;
+        }
+
+        .has-issue {
+            color: #e67e22;
+        }
+
+        .fracture-info {
+            color: #8e44ad;
+            font-weight: 500;
+        }
+
+        .other-problems {
+            color: #16a085;
+        }
+
+        .medical-icon {
+            margin-left: 5px;
+            color: #4b6cb7;
+            font-size: 14px;
+        }
+
+        .name-container {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .first-name,
+        .last-name {
+            padding: 4px 8px;
+            background-color: #f0f4ff;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .phone-numbers {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .phone-number {
+            padding: 3px 6px;
+            background-color: #ffeaea;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* استعلامات الوسائط للاستجابة */
+        @media (max-width: 1024px) {
+            .desktop-table {
+                display: none;
+            }
+
+            .mobile-card {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-header {
+                font-size: 20px;
+                padding: 15px;
+            }
+
+            .patient-info {
+                padding: 10px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                padding: 8px 0;
+            }
+
+            .info-label,
+            .info-value {
+                width: 100%;
+                text-align: right;
+            }
+
+            .info-label {
+                margin-bottom: 5px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="medical-card">
+        <div class="card-header">
+            <i class="fas fa-file-medical medical-icon"></i>
+            ملف المريض الطبي
+        </div>
+
+        <!-- تصميم الجدول للشاشات الكبيرة -->
+        <table class="desktop-table">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user medical-icon"></i> الاسم</th>
+                    <th><i class="fas fa-heartbeat medical-icon"></i> الأمراض المزمنة</th>
+                    <th><i class="fas fa-procedures medical-icon"></i> العمليات السابقة</th>
+                    <th><i class="fas fa-tint medical-icon"></i> فصيلة الدم</th>
+                    <th><i class="fas fa-notes-medical medical-icon"></i> الانتكاسات الصحية</th>
+                    <th><i class="fas fa-wheelchair medical-icon"></i> الإعاقات</th>
+                    <th><i class="fas fa-shield-alt medical-icon"></i> التأمين الصحي</th>
+                    <th><i class="fas fa-allergies medical-icon"></i> الحساسية</th>
+                    <th><i class="fas fa-virus medical-icon"></i> الأمراض المعدية</th>
+                    <th><i class="fas fa-syringe medical-icon"></i> التطعيمات</th>
+                    <th><i class="fas fa-bone medical-icon"></i> كسر في العظام</th>
+                    <th><i class="fas fa-question-circle medical-icon"></i> مشاكل أخرى</th>
+                    <th><i class="fas fa-phone-alt medical-icon"></i> أرقام الهواتف للطوارئ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="name-container">
+                            <span class="first-name">يوسف</span>        <!-- الاسم الاول -->
+                            <span class="last-name">عادل</span>         <!-- الاسم التاني -->
+                        </div>
+                    </td>
+                    <td class="has-issue">لا</td>                       <!-- الامراض المزمنة-->
+                    <td class="has-issue">لا</td>                       <!--  العمليات السابقة -->
+                <td><span class="blood-type">A-</span></td>             <!-- فصيلة الدم -->
+                    <td class="has-issue">لا</td>                          <!-- الانتكاسات الصحية-->
+                    <td class="no-issue">لا</td>                            <!-- الاعاقات -->
+                    <td>لا يوجد تأمين صحي </td>                                       <!-- التأمين-->
+                    <td class="has-issue">استعمال اغراض الاخرين يسبب لي فطر جلدي</td>                                <!-- الحساسية -->
+                    <td class="no-issue">لا</td>                                <!-- الامراض المعدية -->
+                    <td>تطعيم ضد فيرس سي وحصلت علي سالب 2020</td>                                                 <!-- التطعيمات -->
+                    <td class="no-issue">كسر في صابع قدمي الصغير تم العلاج: نعم تم لحمو بطريقه خاطئه ولاكن لا يسبب لي مشاكل </td>                                <!-- كسر في العظام -->
+                    <td class="other-problems"> أحيانًا اعاني من ديق تنفس غالبا</td>                              <!-- مشاكل اخري -->
+                    <td>
+                        <div class="phone-numbers">
+                            <span class="phone-number">01276310609</span>     <!-- ارقام الطوارئ 1-->
+                            <span class="phone-number">01287575851</span>      <!-- ارقام الطوارئ 2-->
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- تصميم البطاقة للشاشات الصغيرة -->
+        <div class="mobile-card">
+            <div class="patient-info">
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-user medical-icon"></i> الاسم:</span>
+                    <span class="info-value">
+                        <div class="name-container">
+                            <span class="first-name">يوسف</span> <!-- الاسم الاول -->
+                        <span class="last-name">عادل</span>      <!-- الاسم التاني -->
+                        </div>
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-heartbeat medical-icon"></i> الأمراض المزمنة:</span>
+                    <span class="info-value has-issue">لا</span>  <!-- الامراض المزمنة-->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-procedures medical-icon"></i> العمليات السابقة:</span>
+                    <span class="info-value has-issue">لا</span> <!--  العمليات السابقة -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-tint medical-icon"></i> فصيلة الدم:</span>
+                    <span class="info-value"><span class="blood-type">A-</span></span>  <!-- فصيلة الدم -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-notes-medical medical-icon"></i> الانتكاسات الصحية:</span>
+                    <span class="info-value has-issue">لا</span>            <!-- الانتكاسات الصحية-->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-wheelchair medical-icon"></i> الإعاقات:</span>
+                    <span class="info-value no-issue">لا</span>     <!-- الاعاقات -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-shield-alt medical-icon"></i> التأمين الصحي:</span>
+                    <span class="info-value">لا يوجد تأمين</span>       <!-- التأمين-->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-allergies medical-icon"></i> الحساسية:</span>
+                    <span class="info-value has-issue">استعمال اغراض الآخرين يسبب لي فطر جلدي</span>        <!-- الحساسية -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-virus medical-icon"></i> الأمراض المعدية:</span>
+                    <span class="info-value no-issue">لا</span>         <!-- الامراض المعدية -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-syringe medical-icon"></i> التطعيمات:</span>
+                    <span class="info-value">تطعيم ضد فيرس سي وحصلت علي سالب 2020</span>      <!-- التطعيمات -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-bone medical-icon"></i> كسر في العظام:</span>
+                    <span class="info-value no-issue">كسر في صابع قدمي الصغير تم العلاج: نعم تم لحمو بطريقه خاطئه ولاكن لا يسبب لي مشاكل</span>         <!-- كسر في العظام -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-question-circle medical-icon"></i> مشاكل أخرى:</span>
+                    <span class="info-value other-problems"> أحيانًا اعاني من ديق تنفس غالبا</span>           <!-- مشاكل اخري -->
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-phone-alt medical-icon"></i> أرقام الهواتف للطوارئ:</span>
+                    <span class="info-value">
+                        <div class="phone-numbers">
+                            <span class="phone-number">01276310609</span>       <!-- ارقام الطوارئ 1-->
+                            <span class="phone-number">01287575851</span>       <!-- ارقام الطوارئ 2-->
+                        </div>  
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
